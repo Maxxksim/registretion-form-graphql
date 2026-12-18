@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+import path from 'path'
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -75,6 +76,11 @@ export default defineConfig({
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],
             stylesheet: 'resources/css/app.css',
+        },
+    },
+    resolve: {
+        alias: {
+            '@': path.resolve(__dirname, './resources/js'),
         },
     },
 });

@@ -1,4 +1,22 @@
-scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+scalar Date @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Date")
 
+type Query {
+    members: [Member!]! @guard @paginate(defaultCount: 10)
+    onlyVisibleMembers: [Member!]! @paginate(defaultCount: 10, scopes: ["visible"])
+}
 
+type Member {
+    id: ID!
+    first_name: String!
+    last_name: String!
+    birthdate: Date!
+    report_subject: String!
+    country: String!
+    phone: String!
+    email: String!
+    company: String
+    position: String
+    about_me: String
+    photo_url: String!
+}
 
