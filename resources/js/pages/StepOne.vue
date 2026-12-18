@@ -1,7 +1,7 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+
 </script>
 
 <template>
-
+  <h1>Step One</h1>
 </template>
