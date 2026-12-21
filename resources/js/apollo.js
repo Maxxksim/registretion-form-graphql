@@ -1,13 +1,9 @@
-import { ApolloClient, createHttpLink, InMemoryCache } from '@apollo/client/core'
+import { ApolloClient, InMemoryCache } from '@apollo/client'
+import UploadHttpLink from 'apollo-upload-client/UploadHttpLink.mjs'
 
-const httpLink = createHttpLink({
-
-  uri: 'http://localhost:8000/graphql',
-})
-
-const cache = new InMemoryCache()
 
 export const apolloClient = new ApolloClient({
-  link: httpLink,
-  cache,
+  cache: new InMemoryCache(),
+  link: new UploadHttpLink(),
 })
+
