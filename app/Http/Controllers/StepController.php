@@ -18,4 +18,11 @@ class StepController extends Controller
 
         return inertia($step->name);
     }
+
+    public function back(Request $request): Response
+    {
+        $request->session()->put('currentStep', Step::StepOne->value);
+
+        return inertia(Step::StepOne->name);
+    }
 }

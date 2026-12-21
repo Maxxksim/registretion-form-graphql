@@ -41,7 +41,16 @@ type PageData {
     memberData: Member
 }
 
+input StepTwo {
+    company: String
+    position: String
+    about_me: String
+    photo: Upload
+}
 
+type Mutation {
+    stepTwo(input: StepTwo!): Boolean
+}
 
 
 
