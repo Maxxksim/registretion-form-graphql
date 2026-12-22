@@ -98,7 +98,7 @@ const { form, loading, clearError, submit } = useGraphqlForm({
             <FormInput v-model="form.position" name="position" label="Position" :required="false"
 
                        :error="form.errors.position" @input="clearError"></FormInput>
-            <FormInput v-model="form.about_me" name="about_me" label="About me" type="textarea"
+            <FormInput v-model="form.about_me" name="about_me" rows="5" label="About me" type="textarea"
                        :required="false" :error="form.errors.about_me" @input="clearError"></FormInput>
 
             <div class="flex flex-col items-center gap-3">

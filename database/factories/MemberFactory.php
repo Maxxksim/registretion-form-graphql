@@ -25,8 +25,11 @@ class MemberFactory extends Factory
             'birthdate' => fake()->date,
             'report_subject' => fake()->text(50),
             'country' => fake()->country,
-            'phone' => fake()->phoneNumber,
+            'phone' => fake()->e164PhoneNumber(),
             'email' => fake()->email,
+            'company' => fake()->company,
+            'position' => fake()->randomElement(['Developer', 'Project Manager', 'Designer', 'QA']),
+            'about_me' => fake()->text(150),
         ];
     }
 }
