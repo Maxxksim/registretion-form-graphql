@@ -6,7 +6,7 @@ import { LMap, LTileLayer, LMarker, LTooltip } from '@vue-leaflet/vue-leaflet'
 
 <template>
   <div class="h-100 max-w-400 w-full mt-3 border-2 rounded-md relative z-10">
-    <LMap :zoom="24" :center="[34.10114, -118.34376]" class="border rounded-md">
+    <LMap :zoom="17" :center="[34.10114, -118.34376]" class="border rounded-md">
       <LTileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           layer-type="base"

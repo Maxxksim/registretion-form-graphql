@@ -12,7 +12,7 @@ use Symfony\Component\Intl\Countries;
 final readonly class PageData
 {
     /** @param  array{}  $args */
-    public function __invoke(null $_, array $args, GraphQLContext $context)
+    public function __invoke(null $_, array $args, GraphQLContext $context): array
     {
         $request = $context->request();
 

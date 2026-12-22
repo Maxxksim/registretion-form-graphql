@@ -56,7 +56,7 @@ const inputClass = `rounded-md p-2 font-semibold bg-gray-800 border-2 border-gra
         :placeholder="placeholder"
         :maxlength="maxlength"
         :class="inputClass"
-        v-bind="{ autocomplete: 'off', ...$attrs }"></input>
+        v-bind="{ autocomplete: 'off', ...$attrs }">
 
   </FormField>
 </template>

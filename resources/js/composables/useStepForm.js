@@ -11,7 +11,7 @@ export function useStepForm ({ query, mutation, fields, redirectTo = '/' }) {
   })
   const { mutate, loading } = useMutation(mutation)
 
-  const pageData = computed(() => result.value?.pageData)
+  const pageData = computed(() => result.value?.pageData ?? {})
 
   watch(pageData, (data) => {
     const member = data?.memberData

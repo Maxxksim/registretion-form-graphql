@@ -23,6 +23,7 @@ type Member {
 
 type Mutation {
     stepOne(input: StepOne!): Boolean!
+    stepTwo(input: StepTwo!): Boolean!
 }
 
 input StepOne @validator {
@@ -48,9 +49,6 @@ input StepTwo {
     photo: Upload
 }
 
-type Mutation {
-    stepTwo(input: StepTwo!): Boolean
-}
 
 
 
