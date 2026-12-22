@@ -17,19 +17,21 @@ const model = defineModel({ default: '' })
 </script>
 
 <template>
-  <FormField :name="name" :label="label" :required="required" :error="error">
-    <IntlTelInput
-        v-model="model"
-        :initial-country="country.toLowerCase()"
-        :custom-placeholder="() => 'Enter your number'"
-        :class-names="{
-        input: 'border rounded-md w-full px-3 py-2 text-white bg-gray-800',
-        container: 'relative w-full block z-20 max-w-[400px]',
-        selectedDialCode: 'text-white',
-        countrySelector: 'bg-white text-black ',
-      }"
-        format-as-you-type
-        :input-props="{ id: name, name, required, autocomplete: 'off' }"
-        @change-number="$emit('changeNumber', $event)"></IntlTelInput>
-  </FormField>
+    <FormField :name="name" :label="label" :required="required" :error="error" class="relative z-30">
+      <IntlTelInput
+          v-model="model"
+          :initial-country="country.toLowerCase()"
+          :custom-placeholder="() => 'Enter your number'"
+          :class-names="{
+          input: 'w-full max-w-100 rounded-md border-2 border-gray-600 bg-gray-800 px-3 py-2 font-semibold text-white' +
+         ' focus-visible:border-purple-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-purple-500',
+          container: 'w-full block max-w-[400px]',
+          selectedDialCode: 'text-white',
+          countrySelector: 'bg-white text-black ',
+          }"
+          format-as-you-type
+          :input-props="{ id: name, name, required, autocomplete: 'off' }"
+          @change-number="$emit('changeNumber', $event)"></IntlTelInput>
+    </FormField>
+
 </template>
