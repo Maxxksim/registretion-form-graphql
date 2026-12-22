@@ -71,14 +71,14 @@ input AdminAuth @validator {
 }
 
 input UpdateMember @validator {
-    id: ID!
-    first_name: String!
-    last_name: String!
-    birthdate: String!
-    report_subject: String!
-    country: String!
-    phone: String!
-    email: String!
+    id: ID
+    first_name: String
+    last_name: String
+    birthdate: String
+    report_subject: String
+    country: String
+    phone: String
+    email: String
     company: String
     position: String
     about_me: String

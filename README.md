@@ -12,9 +12,10 @@ Enter the commands in the terminal:
 2)npm install  
 3)npm run build  
 4)docker compose up -d  
-5)php artisan key:generate   
-6)php artisan migrate --seed  
-7)php artisan serve  
+5)php artisan key:generate    
+6)php artisan storage:link  
+7)php artisan migrate --seed    
+8)php artisan serve    
 
 And after the steps above the app will be available at http://localhost:8000  
 Url to get admin panel: http://localhost:8000/admin/panel  
