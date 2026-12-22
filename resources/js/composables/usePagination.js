@@ -15,7 +15,6 @@ export function usePagination (query, field) {
     fetchMore({
       variables: { page: paginator.value.currentPage + 1 },
       updateQuery: (previous, { fetchMoreResult }) => {
-
         if (!fetchMoreResult) {
           return previous
         }
@@ -24,10 +23,10 @@ export function usePagination (query, field) {
           ...fetchMoreResult,
           [field]: {
             ...fetchMoreResult[field],
-            data: [...previous[field].data, ...fetchMoreResult[field].data],
-          },
+            data: [...previous[field].data, ...fetchMoreResult[field].data]
+          }
         }
-      },
+      }
     })
   }
 

@@ -17,10 +17,10 @@ final class StepTwoValidator extends Validator
     public function attributes(): array
     {
         return [
-            'company'     => 'company',
-            'position'      => 'position',
-            'about_me'      => 'about me',
-            'photo'          => 'photo',
+            'company' => 'company',
+            'position' => 'position',
+            'about_me' => 'about me',
+            'photo' => 'photo',
         ];
     }
 }

@@ -5,8 +5,7 @@ export const apolloClient = new ApolloClient({
   cache: new InMemoryCache(),
   link: new UploadHttpLink({
     headers: {
-      'X-Requested-With': 'XMLHttpRequest',
-    },
-  }),
+      'X-Requested-With': 'XMLHttpRequest'
+    }
+  })
 })
-
