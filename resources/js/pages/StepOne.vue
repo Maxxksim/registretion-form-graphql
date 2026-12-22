@@ -113,6 +113,7 @@ const { form, pageData, loading, clearError, submit } = useGraphqlForm({
             name="phone"
             label="Phone"
             :country="pageData.initialCountry"
+            :key="pageData.initialCountry"
             :error="form.errors.phone"></PhoneInput>
 
         <FormInput

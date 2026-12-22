@@ -11,8 +11,6 @@ defineProps({
   error: { type: [String, Array], default: null },
 })
 
-defineEmits(['changeNumber'])
-
 const model = defineModel({ default: '' })
 </script>
 
@@ -30,8 +28,7 @@ const model = defineModel({ default: '' })
           countrySelector: 'bg-white text-black ',
           }"
           format-as-you-type
-          :input-props="{ id: name, name, required, autocomplete: 'off' }"
-          @change-number="$emit('changeNumber', $event)"></IntlTelInput>
+          :input-props="{ id: name, name, required, autocomplete: 'off' }"></IntlTelInput>
     </FormField>
 
 </template>

@@ -86,6 +86,7 @@ const { form, loading, clearError, submit } = useGraphqlForm({
                 name="phone"
                 label="Phone"
                 :country="initialCountry"
+                :key="initialCountry"
                 :error="form.errors.phone"></PhoneInput>
 
             <FormInput v-model="form.email" name="email" label="Email" type="email"
