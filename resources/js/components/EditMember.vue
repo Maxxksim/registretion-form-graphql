@@ -111,10 +111,10 @@ const { form, loading, clearError, submit } = useGraphqlForm({
         </div>
 
         <div class="mt-8 flex gap-4">
-          <Button variant="secondary" @click="emit('close')" class="w-full">
+          <Button type="button" variant="secondary" @click="emit('close')" class="w-full">
             Cancel
           </Button>
-          <Button :disabled="loading" @click="emit('close')" class="w-full">
+          <Button type="submit" :disabled="loading" class="w-full">
             Save
           </Button>
         </div>

@@ -20,11 +20,13 @@ class StepController extends Controller
         return inertia($step->name);
     }
 
-    public function back(Request $request): Response
+    public function back(Request $request): RedirectResponse
     {
-        $request->session()->put('currentStep', Step::StepOne->value);
+        if ($request->session()->get('currentStep') === Step::StepTwo->value) {
+            $request->session()->put('currentStep', Step::StepOne->value);
+        }
 
-        return inertia(Step::StepOne->name);
+        return to_route('step.index');
     }
 
     public function startOver(Request $request): RedirectResponse

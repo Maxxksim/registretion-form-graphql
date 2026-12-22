@@ -107,11 +107,13 @@ async function remove (id) {
       <div>Action</div>
     </div>
 
-    <p v-if="!loading && !members.length" class="text-center text-gray-300">No members yet.</p>
+    <p v-if="!loading && !error && !members.length && !paginator.hasMorePages" class="text-center text-gray-300">No members yet.</p>
 
-    <div class="grid w-full grid-cols-1 gap-4 text-balance sm:grid-cols-2 lg:flex lg:flex-col lg:gap-0">
+    <div class="grid w-full grid-cols-1 gap-4 text-balance sm:grid-cols-2 lg:flex lg:flex-col lg:gap-0 mb-3">
       <div v-for="member in members" :key="member.id"
-           class="flex flex-col gap-1 rounded-xl bg-gray-500 p-5 text-left text-sm wrap-break-word lg:grid lg:grid-cols-[6rem_1fr_1.2fr_1fr_1fr_5rem_0.5fr] lg:gap-0 lg:rounded-none lg:bg-transparent lg:p-0">
+           class="flex flex-col gap-1 rounded-xl bg-gray-500 p-5 text-left text-sm
+           wrap-break-word lg:grid lg:grid-cols-[6rem_1fr_1.2fr_1fr_1fr_5rem_0.5fr]
+           lg:gap-0 lg:rounded-none lg:bg-transparent lg:p-0">
 
         <Item class="flex justify-center gap-3 lg:justify-start">
           <img :src="member.photo_url" :alt="`${member.first_name} ${member.last_name}`"
