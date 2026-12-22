@@ -38,7 +38,7 @@ const twitterUrl = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shar
         </Link>
 
         <Link href="/members" variant="secondary">
-          All members ({{ result?.pageData.membersCount }})
+          All members ({{ result?.pageData?.membersCount ?? 0 }})
         </Link>
 
         <Link href="/start-over" variant="secondary">

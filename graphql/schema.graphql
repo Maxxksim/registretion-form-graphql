@@ -24,8 +24,8 @@ type Member {
 }
 
 type Mutation {
-    stepOne(input: StepOne!): Boolean!
-    stepTwo(input: StepTwo!): Boolean!
+    stepOne(input: StepOne!): Boolean! @orderSteps(step: 1)
+    stepTwo(input: StepTwo!): Boolean! @orderSteps(step: 2)
     adminAuth(input: AdminAuth!): Boolean!
 
     switchVisibility(id: ID!, is_visible: Boolean!): Member!
