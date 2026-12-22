@@ -1,6 +1,6 @@
 <script setup>
 import gql from 'graphql-tag'
-import { useStepForm } from '@/composables/useGraphqlForm.js'
+import { useGraphqlForm } from '@/composables/useGraphqlForm.js'
 import FormInput from '@/components/FormInput.vue'
 import FormDateInput from '@/components/FormDateInput.vue'
 import PhoneInput from '@/components/PhoneInput.vue'
@@ -30,7 +30,7 @@ const STEP_ONE = gql`
   }
 `
 
-const { form, pageData, loading, clearError, submit } = useStepForm({
+const { form, pageData, loading, clearError, submit } = useGraphqlForm({
   query: PAGE_DATA,
   mutation: STEP_ONE,
   fields: {

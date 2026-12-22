@@ -11,12 +11,6 @@ class MemberRules
 {
     public static function stepOne(): array
     {
-        $unique = Rule::unique('members', 'email');
-
-        if ($email = session()->get('memberData.email')) {
-            $unique->ignore($email, 'email');
-        }
-
         return [
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
@@ -24,7 +18,7 @@ class MemberRules
             'report_subject' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:20', 'phone:AUTO'],
             'country' => ['required', 'string', 'max:100', Rule::in(Countries::getNames('en'))],
-            'email' => ['required', 'string', 'email', 'max:255', $unique],
+            'email' => ['required', 'string', 'email', 'max:255'],
         ];
     }
 
@@ -38,25 +32,29 @@ class MemberRules
         ];
     }
 
-    public static function adminPanel(): array
+    public static function adminPanel(string $memberId): array
     {
-        $fields = [
+        $rules = [
             ...self::stepOne(),
             ...self::stepTwo(),
             'is_visible' => ['required', 'boolean'],
         ];
 
-        return array_map(
-            static fn (array $otherRules) => ['sometimes', ...$otherRules],
-            $fields
+        $rules = array_map(
+            static fn (array $otherRules): array => ['sometimes', ...$otherRules],
+            $rules
         );
+
+        $rules['email'][] = Rule::unique('members', 'email')->ignore($memberId);
+
+        return $rules;
     }
 
     public static function messages(): array
     {
         return [
             'phone.phone' => 'Please enter a valid phone number.',
-            'country.in'  => 'The selected country does not exist.',
+            'country.in' => 'The selected country does not exist.',
         ];
     }
 }

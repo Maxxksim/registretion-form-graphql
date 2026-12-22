@@ -1,12 +1,11 @@
 <script setup>
-import { computed, ref } from 'vue'
 import { Head } from '@inertiajs/vue3'
 import Container from '@/components/Container.vue'
 import Item from '@/components/Item.vue'
-import { useQuery } from '@vue/apollo-composable'
 import { gql } from '@apollo/client/core'
+import { usePagination } from '@/composables/usePagination.js'
 
-const MEMBERS_QUERY = gql`
+const MEMBERS = gql`
   query Members($first: Int, $page: Int) {
     onlyVisibleMembers(first: $first, page: $page) {
       data {
@@ -26,38 +25,13 @@ const MEMBERS_QUERY = gql`
   }
 `
 
-const { result, loading, fetchMore } = useQuery(MEMBERS_QUERY, { notifyOnNetworkStatusChange: true })
-
-const members = computed(() => result.value?.onlyVisibleMembers.data)
-const paginator = computed(() => result.value?.onlyVisibleMembers.paginatorInfo ?? {})
-
-function loadMore () {
-  fetchMore({
-    variables: { page: paginator.value.currentPage + 1 },
-    updateQuery: (previousResult, { fetchMoreResult }) => {
-
-      if (!fetchMoreResult) {
-        return previousResult
-      }
-
-      return {
-        onlyVisibleMembers: {
-          ...fetchMoreResult.onlyVisibleMembers,
-          data: [
-            ...previousResult.onlyVisibleMembers.data,
-            ...fetchMoreResult.onlyVisibleMembers.data,
-          ],
-        },
-      }
-    },
-  })
-}
+const { items: members, paginator, loading, loadMore } = usePagination(MEMBERS, 'onlyVisibleMembers')
 
 </script>
 
 <template>
   <section>
-    <Head title="Members"/>
+    <Head title="Members"></Head>
     <Container class="flex flex-col items-center">
       <h1 class="text-3xl font-bold mt-5">All members</h1>
       <div class="w-full border-gray-600 mt-5">

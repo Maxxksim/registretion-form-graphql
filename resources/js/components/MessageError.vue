@@ -1,10 +1,10 @@
 <script setup>
 import { watch } from 'vue'
 import { usePage } from '@inertiajs/vue3'
-import { useErrorMessage } from '@/composables/useErrorMessage'
+import { useMessageError } from '@/composables/useMessageError.js'
 
 const page = usePage()
-const { message, showError } = useErrorMessage()
+const { message, showError } = useMessageError()
 
 watch(() => page.props.errors, errors => {
   if (errors?.error) {

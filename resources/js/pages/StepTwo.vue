@@ -2,10 +2,11 @@
 import { ref } from 'vue'
 import { router } from '@inertiajs/vue3'
 import gql from 'graphql-tag'
-import { useStepForm } from '@/composables/useGraphqlForm.js'
+import { useGraphqlForm } from '@/composables/useGraphqlForm.js'
 import FormInput from '@/components/FormInput.vue'
 import Button from '@/components/Button.vue'
 import Layout from '@/components/Layout.vue'
+import PhotoInput from '@/components/PhotoInput.vue'
 
 const PAGE_DATA = gql`
   query PageData {
@@ -25,7 +26,7 @@ const STEP_TWO = gql`
   }
 `
 
-const { form, pageData, loading, clearError, submit } = useStepForm({
+const { form, pageData, loading, clearError, submit } = useGraphqlForm({
   query: PAGE_DATA,
   mutation: STEP_TWO,
   fields: {
@@ -36,24 +37,6 @@ const { form, pageData, loading, clearError, submit } = useStepForm({
   },
   redirectTo: '/',
 })
-
-const photoInput = ref(null)
-const hasPhoto = ref(false)
-
-function choosePhoto (event) {
-  photoInput.value = event.target
-  form.photo = event.target.files[0] ?? null
-  hasPhoto.value = !!form.photo
-}
-
-function cancelPhoto () {
-  if (photoInput.value) {
-    photoInput.value.value = ''
-  }
-  form.photo = null
-  hasPhoto.value = false
-  form.clearErrors('photo')
-}
 
 function back () {
   router.get('/steps/back')
@@ -92,27 +75,7 @@ function back () {
           :maxlength="500"
           :error="form.errors.about_me"></FormInput>
 
-      <div class="relative">
-        <FormInput
-            type="file"
-            name="photo"
-            label="Photo"
-            :required="false"
-            accept="image/png,image/jpeg,image/webp"
-            class="pr-12 file:mr-3 file:rounded file:border-0 file:bg-gray-600 file:px-3 file:py-1 file:text-gray-100"
-            :error="form.errors.photo"
-            @change="choosePhoto"></FormInput>
-
-        <button
-            v-if="hasPhoto"
-            type="button"
-            aria-label="Remove photo"
-            class="absolute bottom-1 right-0 z-20 text-red-400 hover:text-red-300
-              transition-colors w-11 h-11 flex items-center justify-center"
-            @click="cancelPhoto">
-          ✕
-        </button>
-      </div>
+      <PhotoInput :form="form"></PhotoInput>
 
       <Button variant="secondary" type="button" @click="back" :disabled="loading">
         Back

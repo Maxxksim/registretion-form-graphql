@@ -20,12 +20,25 @@ type Member {
     position: String
     about_me: String
     photo_url: String!
+    is_visible: Boolean!
 }
 
 type Mutation {
     stepOne(input: StepOne!): Boolean!
     stepTwo(input: StepTwo!): Boolean!
     adminAuth(input: AdminAuth!): Boolean!
+
+    switchVisibility(id: ID!, is_visible: Boolean!): Member!
+    @guard
+    @field(resolver: "App\\GraphQL\\Mutations\\MemberActions@switchVisibility")
+
+    deleteMember(id: ID!): ID!
+    @guard
+    @field(resolver: "App\\GraphQL\\Mutations\\MemberActions@delete")
+
+    updateMember(input: UpdateMember!): Member!
+    @guard
+    @field(resolver: "App\\GraphQL\\Mutations\\MemberActions@update")
 }
 
 input StepOne @validator {
@@ -57,6 +70,20 @@ input AdminAuth @validator {
     password: String
 }
 
+input UpdateMember @validator {
+    id: ID!
+    first_name: String!
+    last_name: String!
+    birthdate: String!
+    report_subject: String!
+    country: String!
+    phone: String!
+    email: String!
+    company: String
+    position: String
+    about_me: String
+    photo: Upload
+}
 
 
 
