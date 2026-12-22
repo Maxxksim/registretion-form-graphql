@@ -24,7 +24,7 @@ const model = defineModel({ default: '' })
         :custom-placeholder="() => 'Enter your number'"
         :class-names="{
         input: 'border rounded-md w-full px-3 py-2 text-white bg-gray-800',
-        container: 'w-full block z-20 max-w-[400px]',
+        container: 'relative w-full block z-20 max-w-[400px]',
         selectedDialCode: 'text-white',
         countrySelector: 'bg-white text-black ',
       }"
