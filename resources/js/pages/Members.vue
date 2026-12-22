@@ -44,7 +44,7 @@ const { items: members, paginator, loading, loadMore } = usePagination(MEMBERS, 
         </div>
 
         <div class="flex flex-col gap-4 md:gap-0 mt-5 mb-5">
-          <template v-if="members">
+          <template v-if="members?.length">
             <div v-for="member in members" :key="member.id"
                  class="grid grid-cols-1 wrap-break-word text-center bg-gray-500 md:bg-transparent
                            rounded-xl border-2 border-gray-600
@@ -74,7 +74,7 @@ const { items: members, paginator, loading, loadMore } = usePagination(MEMBERS, 
               </Item>
             </div>
           </template>
-          <div v-else class="px-4 py-6 text-center text-gray-300">No members yet.</div>
+          <div v-else-if="!loading" class="px-4 py-6 text-center text-gray-300">No members yet.</div>
           <button v-if="paginator.hasMorePages && !loading" @click="loadMore()" :disabled="loading"
                   class="h-11 font-bold cursor-pointer w-30 rounded-2xl self-center border border-gray-500
           transition-transform duration-200 hover:scale-110 focus-visible:scale-110 mt-5">
