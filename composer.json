@@ -14,7 +14,6 @@
         "intervention/image": "4.0",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
-        "laravel/wayfinder": "^0.1.14",
         "nuwave/lighthouse": "*",
         "propaganistas/laravel-phone": "^6.1",
         "symfony/intl": "^8.2"
