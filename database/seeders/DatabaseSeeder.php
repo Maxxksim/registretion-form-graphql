@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Member::factory(20)->create();
+        //Member::factory(20)->create();
         User::query()->updateOrCreate(
             ['username' => 'admin'],
             ['password' => Hash::make('admin')],
