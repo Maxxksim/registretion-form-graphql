@@ -28,7 +28,7 @@ class MemberRules
             'company' => ['nullable', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'about_me' => ['nullable', 'string', 'max:500'],
-            'photo' => ['nullable', 'file', 'image', 'mimes:png,jpeg,webp', 'max:3072'],
+            'photo' => ['nullable', 'file', 'image', 'mimes:png,jpeg,webp', 'max:2048'],
         ];
     }
 
