@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\Step;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Response;
 
@@ -24,5 +25,13 @@ class StepController extends Controller
         $request->session()->put('currentStep', Step::StepOne->value);
 
         return inertia(Step::StepOne->name);
+    }
+
+    public function startOver(Request $request): RedirectResponse
+    {
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('step.index');
     }
 }

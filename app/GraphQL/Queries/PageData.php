@@ -2,6 +2,7 @@
 
 namespace App\GraphQL\Queries;
 
+use App\Models\Member;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -20,6 +21,7 @@ final readonly class PageData
             'initialCountry' => $this->initCountry($request),
             'countries' => Countries::getNames('en'),
             'memberData' => $request->session()->get('memberData'),
+            'membersCount' => Member::membersCount(),
         ];
     }
 

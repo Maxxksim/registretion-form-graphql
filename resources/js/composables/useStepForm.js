@@ -3,7 +3,7 @@ import { router, useForm } from '@inertiajs/vue3'
 import { useMutation, useQuery } from '@vue/apollo-composable'
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 
-export function useStepForm ({ query, mutation, fields, redirectTo = '/' }) {
+export function useStepForm ({ query, mutation, fields = {}, redirectTo = '/' }) {
   const form = useForm(fields)
 
   const { result } = useQuery(query, {

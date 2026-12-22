@@ -41,6 +41,7 @@ type PageData {
     initialCountry: String!
     countries: [String!]!
     memberData: Member
+    membersCount: Int!
 }
 
 input StepTwo @validator {

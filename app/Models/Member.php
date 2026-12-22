@@ -44,4 +44,9 @@ class Member extends Model
                 : asset('images/default/default-photo.webp'),
         );
     }
+
+    public static function membersCount(): int
+    {
+        return static::query()->visible()->count();
+    }
 }
