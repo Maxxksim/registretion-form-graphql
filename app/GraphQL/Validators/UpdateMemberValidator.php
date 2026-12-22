@@ -30,4 +30,9 @@ final class UpdateMemberValidator extends Validator
             'photo' => 'photo',
         ];
     }
+
+    public function messages(): array
+    {
+        return MemberRules::messages();
+    }
 }
