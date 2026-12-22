@@ -1,6 +1,6 @@
 <script setup>
 import gql from 'graphql-tag'
-import { useStepForm } from '@/composables/useStepForm'
+import { useStepForm } from '@/composables/useGraphqlForm.js'
 import FormInput from '@/components/FormInput.vue'
 import FormDateInput from '@/components/FormDateInput.vue'
 import PhoneInput from '@/components/PhoneInput.vue'

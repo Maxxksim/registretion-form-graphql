@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { router } from '@inertiajs/vue3'
 import gql from 'graphql-tag'
-import { useStepForm } from '@/composables/useStepForm'
+import { useStepForm } from '@/composables/useGraphqlForm.js'
 import FormInput from '@/components/FormInput.vue'
 import Button from '@/components/Button.vue'
 import Layout from '@/components/Layout.vue'

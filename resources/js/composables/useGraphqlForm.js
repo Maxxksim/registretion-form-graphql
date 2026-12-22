@@ -1,14 +1,19 @@
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { router, useForm } from '@inertiajs/vue3'
 import { useMutation, useQuery } from '@vue/apollo-composable'
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 
-export function useStepForm ({ query, mutation, fields = {}, redirectTo = '/' }) {
+export function useGraphqlForm ({ query, mutation, fields = {}, redirectTo = '/' }) {
   const form = useForm(fields)
 
-  const { result } = useQuery(query, {
-    fetchPolicy: 'network-only',
-  })
+  const { result } = (() => {
+    if (query) {
+      return useQuery(query, { fetchPolicy: 'network-only' })
+    }
+
+    return { result: ref(null) }
+  })()
+
   const { mutate, loading } = useMutation(mutation)
 
   const pageData = computed(() => result.value?.pageData ?? {})
@@ -27,8 +32,8 @@ export function useStepForm ({ query, mutation, fields = {}, redirectTo = '/' })
     }
   }, { immediate: true })
 
-  function clearError (event) {
-    form.clearErrors(event.target.name)
+  function clearError (event, ...extraFields) {
+    form.clearErrors(event.target.name, ...extraFields)
   }
 
   async function submit () {

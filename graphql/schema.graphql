@@ -25,6 +25,7 @@ type Member {
 type Mutation {
     stepOne(input: StepOne!): Boolean!
     stepTwo(input: StepTwo!): Boolean!
+    adminAuth(input: AdminAuth!): Boolean!
 }
 
 input StepOne @validator {
@@ -51,7 +52,10 @@ input StepTwo @validator {
     photo: Upload
 }
 
-
+input AdminAuth @validator {
+    username: String
+    password: String
+}
 
 
 
