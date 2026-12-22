@@ -76,7 +76,7 @@ const { form, loading, clearError, submit } = useGraphqlForm({
             <FormInput v-model="form.report_subject" name="report_subject" label="Report subject"
                        :error="form.errors.report_subject" @input="clearError"></FormInput>
 
-            <FormInput v-model="form.country" name="country" label="Country" type="select"
+            <FormInput class="relative z-20" v-model="form.country" name="country" label="Country" type="select"
                        :error="form.errors.country" @change="clearError">
               <option v-for="country in countries" :key="country" :value="country">{{ country }}</option>
             </FormInput>
