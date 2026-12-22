@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import FormInput from '@/components/FormInput.vue'
 
+const MAX_PHOTO_KB = 2048
 
 const props = defineProps({
   form: { type: Object, required: true },
@@ -12,8 +13,23 @@ const props = defineProps({
 const photoInput = ref(null)
 
 function choosePhoto (event) {
-  photoInput.value = event.target
-  props.form[props.name] = event.target.files[0] ?? null
+  const input = event.target
+  const file = input.files[0] ?? null
+  photoInput.value = input
+
+  if (file && file.size > MAX_PHOTO_KB * 1024) {
+    rejectPhoto(input, `The photo must not be greater than ${MAX_PHOTO_KB} kilobytes.`)
+    return
+  }
+
+  props.form.clearErrors(props.name)
+  props.form[props.name] = file
+}
+
+function rejectPhoto (input, message) {
+  input.value = ''
+  props.form[props.name] = null
+  props.form.setError(props.name, message)
 }
 
 function cancelPhoto () {
